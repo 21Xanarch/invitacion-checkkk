@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Elegí un plan ✨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>¿Qué preferís hacer? ✨</h1>
+
+  <button class="btn opcion" onclick="enviarEleccion('Un café ☕')">Un café ☕</button>
+  <button class="btn opcion" onclick="enviarEleccion('Ir al cine 🎬')">Ir al cine 🎬</button>
+  <button class="btn opcion" onclick="enviarEleccion('Tomar algo 🍹')">Tomar algo 🍹</button>
+</div>
+
+<script>
+function enviarEleccion(eleccion) {
+  fetch('/enviar-eleccion', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ eleccion })
+  })
+    .then(res => res.json())
+    .then(data => window.location.href = data.redirect)
+    .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>
